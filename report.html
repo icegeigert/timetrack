@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Отчёт по часам{% endblock %}
+{% block body %}
+<h1>Отчёт по отработанным часам</h1>
+<p class="muted">Отдел: {{ g.user.department_name }}. Руководитель видит только свой отдел.</p>
+
+<form method="get" class="card filter">
+  <label>С <input type="date" name="from" value="{{ date_from }}"></label>
+  <label>По <input type="date" name="to" value="{{ date_to }}"></label>
+  <button class="btn primary" type="submit">Построить</button>
+  <a class="btn" href="{{ url_for('report_csv', **{'from': date_from, 'to': date_to}) }}">Экспорт CSV</a>
+</form>
+
+<div class="metrics summary">
+  <div class="metric"><span class="label">Сотрудников</span><span class="value">{{ report.employees|length }}</span></div>
+  <div class="metric"><span class="label">Дней с отметками</span><span class="value">{{ report.days }}</span></div>
+  <div class="metric"><span class="label">Перерывы</span><span class="value">{{ report.total_break_minutes|hhmm }}</span></div>
+  <div class="metric"><span class="label">Итого отработано</span><span class="value">{{ report.total_hhmm }}</span></div>
+</div>
+
+{% if report.has_open_shifts %}
+<div class="flash warn">В периоде есть открытые смены: часы по ним посчитаны на текущий момент.</div>
+{% endif %}
+
+<div class="card">
+  {% if report.rows %}
+  <table class="table">
+    <thead>
+      <tr><th>Сотрудник</th><th>Дата</th><th>Приход</th><th>Уход</th><th>Перерывы</th><th>Отработано</th><th>Часы</th><th>Комментарий</th><th></th></tr>
+    </thead>
+    <tbody>
+    {% for row in report.rows %}
+      <tr>
+        <td>{{ row.employee }}<br><span class="muted small">{{ row.position }}</span></td>
+        <td>{{ row.work_date }}</td>
+        <td>{{ row.first_in }}</td>
+        <td>{% if row.last_out == 'смена открыта' %}<span class="pill warn">{{ row.last_out }}</span>{% else %}{{ row.last_out }}{% endif %}</td>
+        <td>{{ row.break_hhmm }}</td>
+        <td><strong>{{ row.worked_hhmm }}</strong></td>
+        <td>{{ '%.2f'|format(row.worked_hours) }}</td>
+        <td>{{ row.comment or '–' }}</td>
+        <td>{% if row.edit_shift_id %}<a class="btn small" href="{{ url_for('shift_edit', shift_id=row.edit_shift_id) }}">Исправить</a>{% endif %}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+    <tfoot>
+      <tr><th colspan="4">Итого за период</th><th>{{ report.total_break_minutes|hhmm }}</th><th>{{ report.total_hhmm }}</th><th>{{ '%.2f'|format(report.total_hours) }}</th><th colspan="2"></th></tr>
+    </tfoot>
+  </table>
+  {% else %}
+    <p class="muted">За выбранный период отметок нет.</p>
+  {% endif %}
+</div>
+{% endblock %}

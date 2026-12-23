@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Журнал изменений{% endblock %}
+{% block body %}
+<h1>Журнал изменений</h1>
+<p class="muted">Последние 200 событий по отделу {{ g.user.department_name }}</p>
+<div class="card">
+  {% if entries %}
+  <table class="table">
+    <thead><tr><th>Время</th><th>Пользователь</th><th>Действие</th><th>Объект</th><th>Детали</th></tr></thead>
+    <tbody>
+    {% for e in entries %}
+      <tr>
+        <td>{{ e.at|dt }}</td>
+        <td>{{ e.actor_name or 'система' }}</td>
+        <td><code>{{ e.action }}</code></td>
+        <td>{{ e.entity }} №{{ e.entity_id }}</td>
+        <td class="small">{{ e.details }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}<p class="muted">Журнал пуст.</p>{% endif %}
+</div>
+{% endblock %}

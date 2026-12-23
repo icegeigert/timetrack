@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}Сегодня – учёт рабочего времени{% endblock %}
+{% block body %}
+<h1>Рабочий день</h1>
+
+{% set s = status.summary %}
+<div class="card status-card">
+  <div class="status-line">
+    {% if not status.open_shift %}
+      <span class="pill neutral">Смена не начата</span>
+      <span class="muted">Отметьте начало работы, чтобы табель заполнялся автоматически</span>
+    {% elif status.active_break %}
+      <span class="pill warn">Перерыв с {{ status.active_break.started_at|tm }}</span>
+      <span class="muted">Смена открыта с {{ status.open_shift.started_at|tm }}</span>
+    {% else %}
+      <span class="pill ok">Смена открыта с {{ status.open_shift.started_at|tm }}</span>
+      <span class="muted">Сейчас {{ now|tm }}</span>
+    {% endif %}
+  </div>
+
+  {% if s %}
+  <div class="metrics">
+    <div class="metric"><span class="label">Прошло с начала смены</span><span class="value">{{ s.gross_minutes|hhmm }}</span></div>
+    <div class="metric"><span class="label">Перерывы</span><span class="value">{{ s.break_minutes|hhmm }}</span></div>
+    <div class="metric"><span class="label">Отработано</span><span class="value">{{ s.worked_minutes|hhmm }}</span></div>
+  </div>
+  {% endif %}
+
+  <div class="actions">
+    {% if not status.open_shift %}
+      <form method="post" action="{{ url_for('shift_start') }}" class="stack inline">
+        <input type="text" name="comment" maxlength="500" placeholder="Комментарий (необязательно)">
+        <button class="btn primary" type="submit">Начать работу</button>
+      </form>
+    {% else %}
+      {% if status.active_break %}
+        <form method="post" action="{{ url_for('break_end') }}">
+          <button class="btn primary" type="submit">Завершить перерыв</button>
+        </form>
+      {% else %}
+        <form method="post" action="{{ url_for('break_start') }}" class="stack inline">
+          <input type="text" name="reason" maxlength="200" placeholder="Причина перерыва (обед, планёрка)">
+          <button class="btn" type="submit">Начать перерыв</button>
+        </form>
+      {% endif %}
+      <form method="post" action="{{ url_for('shift_finish') }}" class="stack inline">
+        <input type="text" name="comment" maxlength="500" placeholder="Комментарий к закрытию смены">
+        <button class="btn danger" type="submit">Завершить работу</button>
+      </form>
+    {% endif %}
+  </div>
+</div>
+
+<div class="card">
+  <h2>Перерывы текущей смены</h2>
+  {% if s and s.breaks_view %}
+  <table class="table">
+    <thead><tr><th>Начало</th><th>Окончание</th><th>Длительность</th><th>Причина</th></tr></thead>
+    <tbody>
+    {% for b in s.breaks_view %}
+      <tr>
+        <td>{{ b.started_at|tm }}</td>
+        <td>{% if b.ended_at %}{{ b.ended_at|tm }}{% else %}<span class="pill warn">идёт</span>{% endif %}</td>
+        <td>{{ b.minutes|hhmm }}</td>
+        <td>{{ b.reason or '–' }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+    <p class="muted">Перерывов в текущей смене нет.</p>
+  {% endif %}
+</div>
+
+<h2>Закрытые смены за сегодня</h2>
+{% if status.today_closed %}
+<table class="table">
+  <thead><tr><th>Приход</th><th>Уход</th><th>Перерывы</th><th>Отработано</th><th>Комментарий</th></tr></thead>
+  <tbody>
+  {% for item in status.today_closed %}
+    <tr>
+      <td>{{ item.started_at|tm }}</td>
+      <td>{{ item.ended_at|tm }}</td>
+      <td>{{ item.break_minutes|hhmm }}</td>
+      <td>{{ item.worked_minutes|hhmm }}</td>
+      <td>{{ item.shift.comment or '–' }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="muted">За сегодня закрытых смен нет.</p>
+{% endif %}
+{% endblock %}

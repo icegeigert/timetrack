@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Мои смены{% endblock %}
+{% block body %}
+<h1>Мои смены за период</h1>
+
+<form method="get" class="card filter">
+  <label>С <input type="date" name="from" value="{{ date_from }}"></label>
+  <label>По <input type="date" name="to" value="{{ date_to }}"></label>
+  <button class="btn primary" type="submit">Показать</button>
+</form>
+
+<div class="card">
+  {% if rows %}
+  <table class="table">
+    <thead>
+      <tr><th>Дата</th><th>Приход</th><th>Уход</th><th>Перерывы</th><th>Отработано</th><th>Комментарий</th></tr>
+    </thead>
+    <tbody>
+    {% for item in rows %}
+      <tr>
+        <td>{{ item.shift.work_date }}</td>
+        <td>{{ item.started_at|tm }}</td>
+        <td>{% if item.ended_at %}{{ item.ended_at|tm }}{% else %}<span class="pill warn">открыта</span>{% endif %}</td>
+        <td>{{ item.break_minutes|hhmm }}</td>
+        <td><strong>{{ item.worked_minutes|hhmm }}</strong></td>
+        <td>{{ item.shift.comment or '–' }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+    <tfoot><tr><th colspan="4">Итого за период</th><th>{{ total|hhmm }}</th><th></th></tr></tfoot>
+  </table>
+  {% else %}
+  <p class="muted">За выбранный период смен нет.</p>
+  {% endif %}
+</div>
+{% endblock %}

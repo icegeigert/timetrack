@@ -1,0 +1,92 @@
+:root {
+  --bg: #f4f6f9;
+  --card: #ffffff;
+  --text: #1f2933;
+  --muted: #6b7280;
+  --line: #e2e8f0;
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --ok: #15803d;
+  --ok-bg: #dcfce7;
+  --warn: #b45309;
+  --warn-bg: #fef3c7;
+  --danger: #b91c1c;
+  --danger-bg: #fee2e2;
+  --neutral-bg: #e5e7eb;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+}
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.topbar {
+  display: flex; align-items: center; gap: 24px;
+  padding: 12px 28px; background: #1e293b; color: #f8fafc;
+}
+.topbar .brand { color: #fff; font-weight: 700; font-size: 17px; }
+.topbar .nav { display: flex; gap: 16px; flex: 1; }
+.topbar .nav a { color: #cbd5e1; }
+.topbar .nav a:hover { color: #fff; text-decoration: none; }
+.userbox { display: flex; align-items: center; gap: 10px; font-size: 14px; }
+.badge { padding: 2px 8px; border-radius: 999px; font-size: 12px; background: #334155; }
+.badge.role-manager { background: #7c3aed; }
+.badge.role-employee { background: #0f766e; }
+.page { max-width: 1120px; margin: 0 auto; padding: 24px 20px 60px; }
+h1 { font-size: 24px; margin: 8px 0 16px; }
+h2 { font-size: 17px; margin: 0 0 12px; }
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+  padding: 18px 20px; margin-bottom: 18px; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+.muted { color: var(--muted); }
+.small { font-size: 12px; }
+.stack { display: flex; flex-direction: column; gap: 12px; }
+.stack.inline { flex-direction: row; align-items: center; gap: 8px; }
+.status-line { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.pill { padding: 4px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; display: inline-block; }
+.pill.ok { background: var(--ok-bg); color: var(--ok); }
+.pill.warn { background: var(--warn-bg); color: var(--warn); }
+.pill.neutral { background: var(--neutral-bg); color: #374151; }
+.metrics { display: flex; gap: 14px; flex-wrap: wrap; margin: 16px 0; }
+.metric {
+  flex: 1 1 150px; background: #f8fafc; border: 1px solid var(--line);
+  border-radius: 8px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px;
+}
+.metric .label { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
+.metric .value { font-size: 22px; font-weight: 700; }
+.actions { display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-end; margin-top: 8px; }
+.btn {
+  display: inline-block; padding: 9px 16px; border-radius: 8px; border: 1px solid var(--line);
+  background: #fff; color: var(--text); font-size: 14px; cursor: pointer; font-family: inherit;
+}
+.btn:hover { background: #f1f5f9; text-decoration: none; }
+.btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn.primary:hover { background: var(--primary-dark); }
+.btn.danger { background: var(--danger); border-color: var(--danger); color: #fff; }
+.btn.link { background: none; border: none; color: #cbd5e1; padding: 0; }
+.btn.small { padding: 4px 10px; font-size: 12px; }
+.btn.wide { width: 100%; }
+input[type=text], input[type=password], input[type=date] {
+  padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 14px;
+  font-family: inherit; min-width: 180px;
+}
+label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #374151; }
+.filter { display: flex; gap: 14px; align-items: flex-end; flex-wrap: wrap; }
+.table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.table th, .table td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.table thead th { background: #f8fafc; color: #475569; font-size: 12px; text-transform: uppercase; letter-spacing: 0.03em; }
+.table tfoot th { border-top: 2px solid var(--line); border-bottom: none; }
+.flash { padding: 10px 14px; border-radius: 8px; margin-bottom: 14px; font-size: 14px; }
+.flash.success { background: var(--ok-bg); color: var(--ok); }
+.flash.error { background: var(--danger-bg); color: var(--danger); }
+.flash.warn { background: var(--warn-bg); color: var(--warn); }
+.login-wrap { display: flex; justify-content: center; padding-top: 56px; }
+.login-card { width: 380px; }
+.login-card h1 { font-size: 21px; margin-bottom: 4px; }
+.center { text-align: center; }
+code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; font-size: 12px; }

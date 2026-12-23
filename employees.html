@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Сотрудники отдела{% endblock %}
+{% block body %}
+<h1>Сотрудники отдела</h1>
+<p class="muted">{{ g.user.department_name }}</p>
+<div class="card">
+  <table class="table">
+    <thead><tr><th>ФИО</th><th>Должность</th><th>Логин</th><th>Статус сейчас</th><th>Начало смены</th></tr></thead>
+    <tbody>
+    {% for item in statuses %}
+      <tr>
+        <td>{{ item.user.full_name }}</td>
+        <td>{{ item.user.position }}</td>
+        <td>{{ item.user.login }}</td>
+        <td>
+          {% if item.status.open_shift and item.status.active_break %}
+            <span class="pill warn">На перерыве</span>
+          {% elif item.status.open_shift %}
+            <span class="pill ok">Работает</span>
+          {% else %}
+            <span class="pill neutral">Не отмечен</span>
+          {% endif %}
+        </td>
+        <td>{% if item.status.open_shift %}{{ item.status.open_shift.started_at|dt }}{% else %}–{% endif %}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

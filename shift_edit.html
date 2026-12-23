@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Корректировка смены{% endblock %}
+{% block body %}
+<h1>Корректировка смены №{{ shift.id }}</h1>
+<p class="muted">Сотрудник: {{ owner.full_name }} ({{ owner.position }}), отдел {{ owner.department_name }}</p>
+
+<div class="card">
+  <form method="post" class="stack">
+    <label>Начало смены (ГГГГ-ММ-ДД ЧЧ:ММ)
+      <input type="text" name="started_at" value="{{ shift.started_at[:16] }}" required>
+    </label>
+    <label>Окончание смены (ГГГГ-ММ-ДД ЧЧ:ММ)
+      <input type="text" name="ended_at" value="{{ (shift.ended_at or '')[:16] }}" required>
+    </label>
+    <label>Комментарий
+      <input type="text" name="comment" maxlength="500" value="{{ shift.comment }}">
+    </label>
+    <button class="btn primary" type="submit">Сохранить изменения</button>
+    <a class="btn" href="{{ url_for('report') }}">Отмена</a>
+  </form>
+  <p class="muted small">Все корректировки фиксируются в журнале изменений: кто, когда и какие значения были до и после.</p>
+</div>
+
+<div class="card">
+  <h2>Перерывы смены</h2>
+  {% if breaks %}
+  <table class="table">
+    <thead><tr><th>Начало</th><th>Окончание</th><th>Причина</th></tr></thead>
+    <tbody>
+    {% for b in breaks %}
+      <tr><td>{{ b.started_at }}</td><td>{{ b.ended_at or 'не закрыт' }}</td><td>{{ b.reason or '–' }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}<p class="muted">Перерывов нет.</p>{% endif %}
+</div>
+{% endblock %}
